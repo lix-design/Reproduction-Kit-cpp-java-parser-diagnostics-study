@@ -1,0 +1,55 @@
+=== SINGLE-FAULT: overall per tool (mutants that were rejected by the compiler)
+clang++  n_mut=393 accepted=0 rejected=393 mean_diag=3.66 [3.24,4.12] median=2 max=41 pct_exactly1=44.5 mean_cascade=2.66 loc_hit(<=1line)=84.7% mean_dist=2.39 median_dist=0
+g++      n_mut=393 accepted=0 rejected=393 mean_diag=3.37 [2.98,3.77] median=2 max=26 pct_exactly1=47.8 mean_cascade=2.37 loc_hit(<=1line)=85.2% mean_dist=2.52 median_dist=0
+javac    n_mut=413 accepted=0 rejected=413 mean_diag=1.68 [1.52,1.86] median=1 max=14 pct_exactly1=74.1 mean_cascade=0.68 loc_hit(<=1line)=89.6% mean_dist=1.06 median_dist=0
+
+=== Mann-Whitney U on total diagnostics (rejected mutants), Bonferroni x3
+clang++ vs g++: U=80584 p=0.265 p_bonf=0.795 cliffs_delta=+0.044
+clang++ vs javac: U=108622 p=6.01e-21 p_bonf=1.8e-20 cliffs_delta=+0.338
+g++ vs javac: U=105272 p=7.45e-17 p_bonf=2.24e-16 cliffs_delta=+0.297
+
+=== per fault type: mean total diagnostics / %exactly one / accepted
+semicolon     clang++: n=79 acc=0 mean=1.09 one=91% | g++: n=79 acc=0 mean=1.25 one=76% | javac: n=79 acc=0 mean=1.00 one=100%
+open_brace    clang++: n=49 acc=0 mean=10.49 one=6% | g++: n=49 acc=0 mean=9.31 one=4% | javac: n=51 acc=0 mean=3.16 one=49%
+close_brace   clang++: n=49 acc=0 mean=4.71 one=33% | g++: n=49 acc=0 mean=5.88 one=31% | javac: n=51 acc=0 mean=2.00 one=67%
+open_paren    clang++: n=72 acc=0 mean=3.46 one=22% | g++: n=72 acc=0 mean=1.97 one=58% | javac: n=79 acc=0 mean=1.59 one=61%
+close_paren   clang++: n=72 acc=0 mean=2.64 one=54% | g++: n=72 acc=0 mean=2.43 one=61% | javac: n=79 acc=0 mean=1.03 one=97%
+open_bracket  clang++: n=36 acc=0 mean=2.89 one=25% | g++: n=36 acc=0 mean=2.17 one=44% | javac: n=37 acc=0 mean=2.81 one=30%
+close_bracket clang++: n=36 acc=0 mean=1.83 one=56% | g++: n=36 acc=0 mean=2.36 one=25% | javac: n=37 acc=0 mean=1.14 one=86%
+
+=== per program mean total diagnostics
+P1 clang++: 5.01 | g++: 4.03 | javac: 1.44
+P2 clang++: 2.50 | g++: 2.19 | javac: 2.06
+P3 clang++: 3.68 | g++: 4.36 | javac: 1.38
+
+=== most frequent normalised cascade messages (diagnostics after the first), single-fault
+--- clang++: total cascade diags=1047
+    210  use of undeclared identifier X
+    162  no member named X in X
+     83  expected unqualified-id
+     68  member initializer X does not name a non-static data member or base class
+     65  use of undeclared identifier X; did you mean X?
+     46  extraneous closing brace (X)
+--- g++: total cascade diags=930
+    107  X was not declared in this scope; did you mean X?
+     74  expected unqualified-id before X
+     73  X has no member named X
+     62  X was not declared in this scope
+     54  expected X before X token
+     47  expected declaration before X token
+--- javac: total cascade diags=282
+     96  X expected
+     64  <identifier> expected
+     34  not a statement
+     33  class, interface, annotation type, enum, record, method or field expected
+     17  reached end of file while parsing
+     14  statements not expected outside of methods and initializers
+
+=== DOUBLE-FAULT
+clang++  n=449 mean_diag=6.81 median=5 both_faults_reported=73.9% mean_faults_reported=1.68
+g++      n=449 mean_diag=6.44 median=4 both_faults_reported=83.1% mean_faults_reported=1.81
+javac    n=450 mean_diag=3.00 median=2 both_faults_reported=80.2% mean_faults_reported=1.78
+double clang++ vs g++: p=0.467 p_bonf=1 delta=+0.028
+double clang++ vs javac: p=3.85e-40 p_bonf=1.15e-39 delta=+0.490
+double g++ vs javac: p=8.23e-39 p_bonf=2.47e-38 delta=+0.483
+figure saved
