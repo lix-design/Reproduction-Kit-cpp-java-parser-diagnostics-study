@@ -1,0 +1,53 @@
+clang++  line 28:  double totalValue() const {   ->   double totalValue() const
+g++      line 28:  double totalValue() const {   ->   double totalValue() const
+javac    line 30:  double totalValue() {   ->   double totalValue()
+
+clang++ (13)                            g++ (14)                                javac (1)                             
+--------------------------------------  --------------------------------------  --------------------------------------
+28: expected ';' at end of declaration  28: expected ';' at end of member       30: '{' or ';' expected               
+list                                    declaration                                                                   
+
+30: expected member name or ';' after   30: expected unqualified-id before                                            
+declaration specifiers                  'for'                                                                         
+
+26: use of undeclared identifier        30: 'i' does not name a type †                                                
+'items_'; did you mean 'item'? †                                                                                      
+
+26: no member named 'push_back' in      30: expected unqualified-id before                                            
+'Item' †                                '++' token                                                                    
+
+34: expected ';' after class            33: expected unqualified-id before                                            
+                                        'return'                                                                      
+
+35: non-member function cannot have     34: expected ';' after class                                                  
+'const' qualifier                       definition                                                                    
+
+36: use of undeclared identifier        26: 'items_' was not declared in this                                         
+'items_' †                              scope; did you mean 'item'? †                                                 
+
+37: use of undeclared identifier        35: non-member function 'int                                                  
+'items_' †                              find(const std::string&)' cannot have                                         
+                                        cv-qualifier †                                                                
+
+44: use of undeclared identifier        36: 'items_' was not declared in this                                         
+'items_' †                              scope; did you mean 'Item'? †                                                 
+
+46: expected unqualified-id             44: 'items_' was not declared in this                                         
+                                        scope; did you mean 'Item'? †                                                 
+
+48: extraneous closing brace ('}')      46: expected unqualified-id before                                            
+                                        'private'                                                                     
+
+54: no member named 'find' in           48: expected declaration before '}'                                           
+'Inventory' †                           token                                                                         
+
+56: no member named 'at' in             54: 'class Inventory' has no member                                           
+'Inventory' †                           named 'find' †                                                                
+
+                                        56: 'class Inventory' has no member                                           
+                                        named 'at' †                                                                  
+
+† = name-lookup (semantic) message by the keyword heuristic used in the paper
+clang++  diagnostics: 13   cascades after the first: 12   of which name-lookup: 7
+g++      diagnostics: 14   cascades after the first: 13   of which name-lookup: 7
+javac    diagnostics:  1   cascades after the first:  0   of which name-lookup: 0
