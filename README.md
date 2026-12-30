@@ -1,7 +1,7 @@
 # Syntactic ambiguity and error recovery in C++ and Java parsers - reproduction kit
 
 Code, test programs and raw data for the paper
-"Syntactic Ambiguity and Error Recovery in C++ and Java Parsers: An Experimental Study of the Most Vexing Parse and Cascading Diagnostics" (ICIS 2026).
+"Syntactic Ambiguity and Error Recovery in C++ and Java Parsers: An Experimental Study of the Most Vexing Parse and Cascading Diagnostics" (JISKa 2026).
 
 ## Environment used for the reported results
 - Windows; Clang 23.1.3 (MSVC standard library headers, Visual Studio Build Tools, MSVC 14.50),
